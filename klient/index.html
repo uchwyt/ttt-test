@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TTT · Generator klientów</title>
+    <link rel="stylesheet" href="style.css" />
+    
+    
+    
+  <script>
+var TTT_PRZEKAZANE = {};
+function TTT_Z_RODZICA(klucz) {
+  var d = TTT_PRZEKAZANE[klucz];
+  return d ? JSON.parse(JSON.stringify(d)) : null;
+}
+var TTT_GOTOWE = new Promise(function (gotowe) {
+  if (window.parent === window) { gotowe(); return; }
+  var czas = setTimeout(gotowe, 5000);
+  addEventListener('message', function (e) {
+    if (e.source === window.parent && e.data && e.data.ttt === 'dane') {
+      TTT_PRZEKAZANE = e.data.dane || {};
+      clearTimeout(czas);
+      gotowe();
+    }
+  });
+  window.parent.postMessage({ ttt: 'chce-dane' }, '*');
+});
+addEventListener('error', function (e) {
+  try { window.parent.postMessage({ ttt: 'blad', tekst: String(e.message || e) }, '*'); } catch (er) { /* none */ }
+});
+addEventListener('unhandledrejection', function (e) {
+  try { window.parent.postMessage({ ttt: 'blad', tekst: String(e.reason && e.reason.message || e.reason) }, '*'); } catch (er) { /* none */ }
+});
+</script>
+</head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg viewBox="0 0 42 38" width="42" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M1 4h39l-2 6H2zm4 10h8l5 18h-7zm12 0h8l-1 18h-6zm12 0h8l-6 18h-7z"
+            />
+          </svg>
+          <div>
+            <b>TTT <span>/</span> Generator klientów</b
+            ><small>TRAIN. TEST. TRUST.</small>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="recent">Historia</button
+          ><button id="export" hidden>Pobierz JSON ↓</button
+          ><button id="roll" class="go">Losuj klienta <kbd>N</kbd></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <form id="controls">
+        <label
+          >Numer losowania
+          <div class="inline">
+            <input
+              id="seed"
+              required
+              type="number"
+              min="0"
+              max="4294967295"
+            /><button>Wczytaj</button>
+          </div></label
+        >
+        <label
+          >Tryb pracy przy kolejnym losowaniu<select id="work"></select
+        ></label>
+        <label>Pies klienta<select id="breed"></select></label>
+        <div class="date">
+          <label>Miesiąc<select id="month"></select></label>
+          <label>Rok<select id="year"></select></label>
+        </div>
+      </form>
+      <div id="notice" role="status"></div>
+      <section id="identity" aria-live="polite"></section>
+      <nav id="tabs" aria-label="Sekcje profilu">
+        <button data-tab="profile">Profil</button>
+        <button data-tab="pair">Pies i opiekun</button>
+        <button data-tab="schedule">Kalendarz i koszty</button>
+        <button data-tab="data">Dane JSON</button>
+      </nav>
+      <div id="content"></div>
+      <footer>
+        Wagi losowania są szacunkowe. Aby odtworzyć profil, użyj tego samego
+        numeru losowania, psa, miesiąca i roku.
+      </footer>
+    </main>
+    <dialog id="history">
+      <div class="row">
+        <h2>Ostatnio wylosowani klienci</h2>
+        <button id="close">Zamknij</button>
+      </div>
+      <div id="list"></div>
+    </dialog>
+  <script>TTT_GOTOWE.then(function(){return ['dane.js','model.js','review.js'].reduce(function(p,n){return p.then(function(){return new Promise(function(ok,zle){var s=document.createElement('script');s.src=n;s.onload=ok;s.onerror=function(){zle(new Error('nie wczytano '+n))};document.body.appendChild(s)})})},Promise.resolve())})</script>
+</body>
+</html>

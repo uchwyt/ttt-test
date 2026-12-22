@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TTT · generatory i dane</title>
+<meta name="claude:search" content="Stół testowy gry o szkoleniu psów: losowanie psów i klientów w podglądach generatorów oraz przeglądarka i edytor danych gry (karty ras, sprzęt, jedzenie, pakiety, ludzie). Zmiany od razu trafiają do generatorów, a na koniec można skopiować zestaw zmian i wysłać go autorowi. Ciemny panel z zakładkami, tabelami i formularzami.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="marka">
+    <svg viewBox="0 0 42 38" width="34" aria-hidden="true"><path fill="currentColor" d="M1 4h39l-2 6H2zm4 10h8l5 18h-7zm12 0h8l-1 18h-6zm12 0h8l-6 18h-7z"/></svg>
+    <div><h1>Stół testowy TTT</h1><p id="baza">Wczytywanie danych gry…</p></div>
+  </div>
+  <nav id="zakladki" aria-label="Sekcje">
+    <a href="#pies" data-z="pies">Pies</a>
+    <a href="#klient" data-z="klient">Klient</a>
+    <a href="#dane" data-z="dane">Dane</a>
+    <a href="#zmiany" data-z="zmiany">Twoje zmiany <span id="licznik" class="licznik">0</span></a>
+  </nav>
+</header>
+<div id="pasek" role="status"></div>
+
+<section id="z-pies" class="ramka" hidden></section>
+<section id="z-klient" class="ramka" hidden></section>
+
+<section id="z-dane" hidden>
+  <aside id="pliki">
+    <label class="szukaj">Szukaj we wszystkich danych<input id="szukaj" type="search" placeholder="np. szarpak, dysplazja, beagle"></label>
+    <div id="wyniki"></div>
+    <div id="lista"></div>
+  </aside>
+  <div id="edytor"><div class="pusto"><h2>Wybierz plik z listy</h2><p>Każda zmiana działa od razu w zakładkach Pies i Klient. Twoje zmiany zostają w tej przeglądarce, dopóki ich nie wyczyścisz. Kiedy skończysz, wyślij je z zakładki <a href="#zmiany">Twoje zmiany</a>.</p></div></div>
+  <aside id="proba" aria-label="Szybki test" hidden></aside>
+</section>
+
+<section id="z-zmiany" hidden>
+  <div class="kolumny">
+    <div>
+      <h2>Wyślij zmiany</h2>
+      <p class="mniej">Strona nie wysyła niczego sama. Skopiuj zestaw zmian i wyślij go osobie, od której masz link (e-mail, komunikator, dowolna wiadomość). Możesz też zapisać go jako plik <code>.json</code>. Przed wprowadzeniem do gry zestaw przechodzi pełną kontrolę danych.</p>
+      <div class="formularz">
+        <label>Kto zmienia<input id="autor" autocomplete="name" placeholder="imię albo inicjały"></label>
+        <label>Po co te zmiany (krótko)<textarea id="notatka" rows="3" placeholder="np. beagle mają za niski węch; ceny smyczy jak w sklepach"></textarea></label>
+      </div>
+      <div class="przyciski">
+        <button id="kopiuj" class="go">Skopiuj zestaw zmian</button>
+        <button id="zaznacz">Pokaż tekst do skopiowania</button>
+      </div>
+      <p id="kopiowanie" class="mniej" role="status"></p>
+      <textarea id="tekst-zestawu" rows="8" readonly hidden aria-label="Zestaw zmian jako tekst"></textarea>
+      <h2>Wczytaj zestaw</h2>
+      <p class="mniej">Wklej zestaw od kogoś innego, żeby go obejrzeć i przetestować w generatorach. Zastąpi twoje obecne zmiany.</p>
+      <textarea id="wklej" rows="5" placeholder='{"format": "ttt-zmiany/1", ...}' aria-label="Wklej zestaw zmian"></textarea>
+      <div class="przyciski"><button id="wczytaj">Wczytaj zestaw</button><button id="wyczysc" class="uwaga">Wyczyść wszystkie zmiany</button></div>
+      <p id="wczytywanie" class="mniej" role="status"></p>
+    </div>
+    <div>
+      <h2>Lista zmian</h2>
+      <div id="lista-zmian"></div>
+    </div>
+  </div>
+</section>
+
+<script src="sklad.js"></script>
+<script src="ludzie.js"></script>
+<script src="zmiany.js"></script>
+<script src="silniki.js"></script>
+<script src="proba.js"></script>
+<script src="proba-widok.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
