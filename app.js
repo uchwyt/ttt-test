@@ -567,8 +567,10 @@
     $('szukaj').addEventListener('input', szukaj);
     addEventListener('hashchange', pokaz);
     addEventListener('message', (e) => {
-      if (e.data && e.data.ttt === 'blad') komunikat('Błąd w podglądzie: ' + e.data.tekst, 'blad');
-      if (e.data && e.data.ttt === 'chce-dane' && e.source) e.source.postMessage({ ttt: 'dane', dane: daneRamek }, '*');
+      const nasza = [...document.querySelectorAll('.ramka iframe')].some((f) => f.contentWindow && f.contentWindow === e.source);
+      if (!nasza || !e.data) return;
+      if (e.data.ttt === 'blad') komunikat('Błąd w podglądzie: ' + e.data.tekst, 'blad');
+      if (e.data.ttt === 'chce-dane') e.source.postMessage({ ttt: 'dane', dane: daneRamek }, e.origin === 'null' ? '*' : e.origin);
     });
     addEventListener('claude:export', (e) => {
       if (!wybor.kolekcja || !wybor.plik) return;
